@@ -1,0 +1,74 @@
+:root{
+    --bg-1: linear-gradient(135deg,#0f172a 0%,#0b3a84 100%);
+    --card: rgba(255,255,255,0.06);
+    --muted: rgba(255,255,255,0.75);
+    --accent: #4fd1c5;
+    --primary: #2563eb;
+    --glass: rgba(255,255,255,0.06);
+    --radius: 12px;
+    --gap: 16px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:#e6eef8;
+    background: var(--bg-1);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+
+.site-header{background:linear-gradient(180deg,rgba(255,255,255,0.03),transparent);backdrop-filter: blur(6px);}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:700;font-size:1.125rem}
+.brand .accent{color:var(--accent)}
+.menu-toggle{background:transparent;border:0;color:var(--muted);font-size:1.25rem;display:none}
+
+.main-grid{display:grid;grid-template-columns:1fr;gap:24px;margin-top:24px}
+.panel{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(2,6,23,0.45)}
+.title{margin:0 0 12px 0;font-size:1.125rem;color:#fff}
+.title.small{font-size:1rem;margin-bottom:12px}
+
+.contact-form .inputs{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+.contact-form input{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:rgba(255,255,255,0.02);color:var(--muted);outline:none}
+.contact-form input::placeholder{color:rgba(230,238,248,0.6)}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{padding:10px 14px;border-radius:8px;border:1px solid transparent;cursor:pointer;font-weight:600}
+.btn.primary{background:linear-gradient(90deg,var(--primary),#4f46e5);color:white}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,0.06);color:var(--muted)}
+
+.contacts-list{display:grid;gap:12px}
+.contact{display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.04)}
+.contact .meta{display:flex;flex-direction:column}
+.contact .meta .name{font-weight:700;color:#fff}
+.contact .meta .sub{font-size:0.875rem;color:rgba(230,238,248,0.72)}
+.contact .controls{display:flex;gap:8px}
+.contact .controls button{padding:8px 10px;border-radius:8px;border:0;background:rgba(255,255,255,0.03);color:var(--muted);cursor:pointer}
+.contact .controls button:hover{transform:translateY(-1px)}
+
+.site-footer{margin-top:24px;color:rgba(230,238,248,0.7);text-align:center;font-size:0.9rem}
+
+@media(min-width:900px){
+    .main-grid{grid-template-columns:360px 1fr}
+    .menu-toggle{display:none}
+}
+
+@media(max-width:899px){
+    .menu-toggle{display:block}
+}
+
+@media(max-width:520px){
+    .wrap{padding:12px}
+    .brand{font-size:1rem}
+    .title{font-size:1rem}
+    .contact-form input{padding:10px}
+    .btn{padding:9px 12px}
+}
+
+/* small interactive touches */
+.contact{transition:transform .18s ease, box-shadow .18s ease}
+.contact:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(2,6,23,0.5)}
